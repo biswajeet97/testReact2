@@ -1,44 +1,45 @@
-import { useState } from "react"
-import { creatUser, type CreateUser } from "../UserList/UserService"
+import type { FormEvent } from "react"
+import { createUser, type CreateUser } from "../UserList/UserService"
+import type { User } from "../../../types/User"
 
+type CreateUserFormProps = {
+  onUserCreated: (user: User) => void
+}
 
-
-function CreateUserForm() {
-  const [createdUser, setCreatedUser] = useState<CreateUser | null>(null)
-
-  const submitHandler = async (event: any) => {
+function CreateUserForm({ onUserCreated }: CreateUserFormProps) {
+  const submitHandler = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    const formData = new FormData(event.currentTarget)
+    const form = event.currentTarget
+    const formData = new FormData(form)
     const newUser: CreateUser = {
       name: String(formData.get("name")),
       email: String(formData.get("email")),
       username: String(formData.get("username"))
     }
-    const data = await creatUser(newUser)
-    setCreatedUser(data)
+    const createdUser = await createUser(newUser)
+    onUserCreated(createdUser)
+    form.reset()
   }
   return (
     <>
       <form onSubmit={submitHandler}>
         <label>
           Name :
-          <input type="string" name="name" required />
+          <input type="text" name="name" required />
         </label>
 
         <label>
           Username :
-          <input type="string" name="username" required />
+          <input type="text" name="username" required />
         </label>
 
         <label>
           Email :
-          <input type="string" name="email" required />
+          <input type="email" name="email" required />
         </label>
         <button type="submit">Submit</button>
 
       </form>
-
-      {createdUser && <h2> Created User successfully {createdUser.name}</h2>}
     </>
   )
 }

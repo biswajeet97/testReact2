@@ -1,4 +1,5 @@
 import axios from "axios";
+import type { User } from "../../../types/User";
 
 export type CreateUser = {
   name: string,
@@ -18,8 +19,8 @@ export const getSingleUser = async (id: number) => {
   return result.data
 }
 
-export const creatUser = async (creatUser: CreateUser) => {
-  const result = await axios.post(`${URL}/users`, creatUser)
+export const createUser = async (newUser: CreateUser) => {
+  const result = await axios.post<User>(`${URL}/users`, newUser)
   return result.data
 }
 
