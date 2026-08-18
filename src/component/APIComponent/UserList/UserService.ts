@@ -19,7 +19,7 @@ export const getSingleUser = async (id: number) => {
 }
 
 export const creatUser = async (creatUser: CreateUser) => {
-  const result = await axios.post(URL, creatUser)
+  const result = await axios.post(`${URL}users`, creatUser)
   return result.data
 }
 
